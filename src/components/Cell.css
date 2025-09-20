@@ -1,0 +1,189 @@
+.cell {
+  border-radius: 6px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Arial', sans-serif;
+  transition: all 0.15s ease-in-out;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.cell-value {
+  font-size: clamp(1rem, 4vw, 2.5rem);
+  line-height: 1;
+}
+
+/* Empty cell */
+.cell-empty {
+  background-color: rgba(238, 228, 218, 0.35);
+  border: 2px solid rgba(238, 228, 218, 0.5);
+}
+
+/* Cell values */
+.cell-2 {
+  background-color: #eee4da;
+  color: #776e65;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.cell-4 {
+  background-color: #ede0c8;
+  color: #776e65;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.cell-8 {
+  background-color: #f2b179;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.cell-16 {
+  background-color: #f59563;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.cell-32 {
+  background-color: #f67c5f;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.cell-64 {
+  background-color: #f65e3b;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.cell-128 {
+  background-color: #edcf72;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.8rem, 3.5vw, 2rem);
+}
+
+.cell-256 {
+  background-color: #edcc61;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.8rem, 3.5vw, 2rem);
+}
+
+.cell-512 {
+  background-color: #edc850;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.8rem, 3.5vw, 2rem);
+}
+
+.cell-1024 {
+  background-color: #edc53f;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.7rem, 3vw, 1.8rem);
+}
+
+.cell-2048 {
+  background-color: #edc22e;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.7rem, 3vw, 1.8rem);
+  animation: pulse-win 0.6s ease-in-out;
+}
+
+.cell-4096 {
+  background-color: #3c3a32;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.7rem, 3vw, 1.8rem);
+}
+
+.cell-8192 {
+  background-color: #3c3a32;
+  color: #f9f6f2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.7rem, 3vw, 1.8rem);
+}
+
+/* Animations */
+.cell-new {
+  animation: appear 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.cell-merged {
+  animation: merge 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes appear {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1) rotate(90deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes merge {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-win {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(237, 194, 46, 0);
+  }
+  25% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(237, 194, 46, 0.6);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(237, 194, 46, 0.8);
+  }
+  75% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(237, 194, 46, 0.6);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .cell {
+    border-radius: 4px;
+  }
+  
+  .cell-value {
+    font-size: clamp(0.8rem, 5vw, 1.5rem);
+  }
+  
+  .cell-128,
+  .cell-256,
+  .cell-512 {
+    font-size: clamp(0.7rem, 4.5vw, 1.3rem);
+  }
+  
+  .cell-1024,
+  .cell-2048,
+  .cell-4096,
+  .cell-8192 {
+    font-size: clamp(0.6rem, 4vw, 1.1rem);
+  }
+}

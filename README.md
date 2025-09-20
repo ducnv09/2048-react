@@ -1,46 +1,91 @@
-# Getting Started with Create React App
+# 🎮 Game 2048 - React TypeScript
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Một phiên bản hoàn chỉnh của game 2048 được xây dựng bằng React + TypeScript với đầy đủ tính năng và cheat tools.
 
-## Available Scripts
+## 🚀 Quick Start
 
-In the project directory, you can run:
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Open browser at http://localhost:3000
+```
+
+## ✨ Features
+
+- 🎯 **Core Gameplay**: Di chuyển và merge các ô để đạt 2048
+- 🎮 **Multiple Controls**: Keyboard (Arrow keys, WASD), Touch (swipe), Mouse (drag)
+- 💾 **Auto Save**: Tự động lưu game state và best score
+- ↩️ **Undo Function**: Hoàn tác tối đa 3 lần
+- 📱 **Responsive**: Hoạt động mượt mà trên mọi thiết bị
+- 🎨 **Smooth Animations**: Hiệu ứng mượt mà và professional
+- 🔧 **Cheat Panel**: Developer tools với 3 chế độ cheat
+
+## 🎮 How to Play
+
+1. **Mục tiêu**: Merge các ô để tạo ra ô 2048
+2. **Di chuyển**: Sử dụng phím mũi tên hoặc WASD
+3. **Merge**: Hai ô cùng số sẽ gộp thành một khi va chạm
+4. **Thắng**: Đạt được ô 2048 (có thể tiếp tục chơi)
+5. **Thua**: Không còn nước đi hợp lệ
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React 18 + TypeScript
+- **Styling**: CSS3 với Grid và Flexbox
+- **Storage**: LocalStorage API
+- **Testing**: Jest + React Testing Library
+- **Build**: Create React App
+
+## 📚 Documentation
+
+- [Game Features & Instructions](README_GAME.md) - Chi tiết về tính năng và cách chơi
+- [Development Guide](DEVELOPMENT_GUIDE.md) - Hướng dẫn code từ đầu chi tiết
+- [Development Checklist](DEVELOPMENT_CHECKLIST.md) - Checklist để track progress
+
+## 🧪 Available Scripts
 
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Chạy app ở development mode tại [http://localhost:3000](http://localhost:3000)
 
 ### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Chạy test suite với Jest
 
 ### `npm run build`
+Build app cho production
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🎯 Development
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Nếu bạn muốn code lại từ đầu, hãy xem:
+- [Development Guide](DEVELOPMENT_GUIDE.md) - Hướng dẫn từng bước chi tiết
+- [Development Checklist](DEVELOPMENT_CHECKLIST.md) - Checklist để track progress
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Project Structure
+```
+src/
+├── types/game.ts              # TypeScript definitions
+├── utils/gameLogic.ts         # Core game logic
+├── services/storageService.ts # LocalStorage wrapper
+├── hooks/                     # Custom React hooks
+├── components/                # React components
+└── App.tsx                    # Main application
+```
 
-### `npm run eject`
+## 🤝 Contributing
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📄 License
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+This project is licensed under the MIT License.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+---
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Chúc bạn chơi game vui vẻ! 🎮**

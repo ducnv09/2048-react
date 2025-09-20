@@ -1,0 +1,241 @@
+.game-progress {
+  margin: 15px 0;
+  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: 'Arial', sans-serif;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-info {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: #776e65;
+}
+
+.progress-info strong {
+  color: #8f7a66;
+  font-weight: bold;
+}
+
+.progress-percentage {
+  font-size: 14px;
+  font-weight: bold;
+  color: #8f7a66;
+  background-color: rgba(143, 122, 102, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.progress-bar {
+  position: relative;
+  height: 8px;
+  background-color: rgba(238, 228, 218, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.progress-milestones {
+  position: relative;
+  height: 30px;
+}
+
+.milestone {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.milestone:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.milestone-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(238, 228, 218, 0.8);
+  border: 2px solid #bbada0;
+  transition: all 0.2s ease-in-out;
+}
+
+.milestone.reached .milestone-dot {
+  background-color: #8f7a66;
+  border-color: #8f7a66;
+  box-shadow: 0 0 8px rgba(143, 122, 102, 0.4);
+}
+
+.milestone-label {
+  font-size: 10px;
+  color: #776e65;
+  margin-top: 4px;
+  font-weight: 500;
+  opacity: 0.8;
+  transition: all 0.2s ease-in-out;
+}
+
+.milestone.reached .milestone-label {
+  color: #8f7a66;
+  font-weight: bold;
+  opacity: 1;
+}
+
+.milestone:hover .milestone-label {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Special styling for 2048 milestone */
+.milestone[title*="2048"] .milestone-dot {
+  background: linear-gradient(45deg, #edc22e, #f4d03f);
+  border-color: #edc22e;
+}
+
+.milestone[title*="2048"].reached .milestone-dot {
+  animation: pulse-gold 2s infinite;
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(237, 194, 46, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(237, 194, 46, 0.8);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .game-progress {
+    margin: 12px 0;
+    padding: 12px;
+  }
+
+  .progress-header {
+    margin-bottom: 10px;
+  }
+
+  .progress-info {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .progress-percentage {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    margin-bottom: 16px;
+  }
+
+  .progress-milestones {
+    height: 25px;
+  }
+
+  .milestone-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .milestone-label {
+    font-size: 9px;
+    margin-top: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .progress-info {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .progress-percentage {
+    font-size: 12px;
+  }
+
+  .milestone-label {
+    font-size: 8px;
+  }
+
+  /* Hide some milestone labels on very small screens */
+  .milestone:nth-child(even) .milestone-label {
+    display: none;
+  }
+}
+
+/* Dark mode support (if needed in future) */
+@media (prefers-color-scheme: dark) {
+  .game-progress {
+    background-color: rgba(40, 40, 40, 0.9);
+  }
+
+  .progress-info {
+    color: #ccc;
+  }
+
+  .progress-info strong {
+    color: #fff;
+  }
+
+  .progress-percentage {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .milestone-label {
+    color: #ccc;
+  }
+
+  .milestone.reached .milestone-label {
+    color: #fff;
+  }
+}
